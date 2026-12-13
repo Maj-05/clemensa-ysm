@@ -1,0 +1,95 @@
+name: Import and release the verified model
+on:
+  push:
+    branches: ["stage/import-verified-pack"]
+    paths: [".github/workflows/import-model.yml"]
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    env:
+      GH_REPO: 'Maj-05/clemensa-ysm'
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import the approved public pack
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,re,urllib.request,zipfile
+          from pathlib import Path
+          base="https://raw.githubusercontent.com/Maj-05/Maj-05.github.io/5621ea198eb3738a4b22cb50e4af105086bc845f/looks/clemensa/"
+          files=[
+            ("clemensa.zip","model/Clemensa-YSM.zip","3890a36f8763d15b32bfba3d6833dfff3d2f20f131ebe8c96d0230758155e7fa"),
+            ("clemensa.bbmodel","source/Clemensa-Blockbench.bbmodel","5dfd931d5f2099bd032f78ed66098078ec6dbfced73a04e8172978159e95bf5c"),
+            ("clemensa.html","preview/Clemensa-Offline-Preview.html","8d5c859872c67258eb9f72c78e712c61aeffb66bb46d8d3afac89cf246dae342"),
+          ]
+          for src,target,expected in files:
+              with urllib.request.urlopen(base+src,timeout=24) as response:
+                  assert response.geturl().startswith(base)
+                  data=response.read(3500001)
+              assert hashlib.sha256(data).hexdigest()==expected,src
+              p=Path(target)
+              p.parent.mkdir(exist_ok=True)
+              p.write_bytes(data)
+          with zipfile.ZipFile(files[0][1]) as z:
+              assert z.testzip() is None
+              assert json.loads(z.read("ysm.json"))["metadata"]["name"]=="克莱门莎"
+          Path("SHA256SUMS.txt").write_text("".join(h+"  "+Path(target).name+"\n" for _,target,h in files),encoding="utf-8")
+          PY
+          cat > README.md <<'README_EOF'
+          # 克莱门莎 · Clemensa YSM
+          
+          《明日方舟》非官方同人模型，用于 Minecraft Java 版的 **Yes Steve Model（YSM）**。这是模型包，不是独立 Mod，也不包含 YSM 本体。
+          
+          [下载 v0.1.0 预发布版](https://github.com/Maj-05/clemensa-ysm/releases/tag/v0.1.0) · [在线 3D 预览](https://maj-05.github.io/looks/#Y01) · [YSM 安装说明](https://ysm.cfpa.team/wiki/install/)
+          
+          <img src="https://maj-05.github.io/looks/clemensa/front.webp" alt="克莱门莎正面预览" width="300"> <img src="https://maj-05.github.io/looks/clemensa/back.webp" alt="克莱门莎背面预览" width="300">
+          
+          ## 文件
+          
+          | 文件 | 用途 |
+          | --- | --- |
+          | `Clemensa-YSM.zip` | 导入 YSM，保持 ZIP 原样 |
+          | `Clemensa-Blockbench.bbmodel` | 在 Blockbench 中编辑模型 |
+          | `Clemensa-Offline-Preview.html` | 在浏览器中离线预览模型 |
+          | `SHA256SUMS.txt` | 验证从 Release 下载的文件 |
+          
+          ## 安装与测试
+          
+          1. 安装与游戏版本、加载器匹配的 [Yes Steve Model](https://modrinth.com/mod/yes-steve-model/versions)。一个可用来实测的组合是 Minecraft Java **1.21.1 + NeoForge + Java 21 + [YSM 2.6.5](https://modrinth.com/mod/yes-steve-model/version/HZWaR0LY)**。
+          2. 新建允许命令的单人世界。按 `Alt+Y` 打开模型菜单，在页面里选择「打开模型文件夹」，把 `Clemensa-YSM.zip` 原样放进去。
+          3. 回游戏输入 `/ysm model reload`，再在 `Alt+Y` 菜单选克莱门莎。
+          4. 按 `F5` 切第三人称；跑动时比较左右裙片是否连贯，并用 `Z` 轮盘的「外观」切换「隐藏披风后摆」。
+          
+          长短后摆切换和跑步动作已经过 Windows 网页 WebGL 测试；**Minecraft 实机尚未验证**，欢迎带对应版本反馈。
+          
+          ## 声明
+          
+          角色设计归《明日方舟》相关权利人，基础骨架与动作来自 YSM Default（CC0，见模型包元数据）。同人模型、贴图和调整使用 Codex 制作。[版权与来源说明](NOTICE.md)
+          README_EOF
+          cat > NOTICE.md <<'NOTICE_EOF'
+          # 版权与来源说明
+          
+          - 本项目是非官方《明日方舟》角色同人模型，与游戏权利人或 YSM 项目无隶属或背书关系。
+          - 克莱门莎角色及原作设计仍属相关权利人。公开下载不代表对游戏角色、商标或第三方素材提供再授权。
+          - 基础骨架及动作来源：模型包元数据中列明的 YSM Default（CC0）。不分发 YSM 本体。
+          - 模型、贴图和相关调整使用生成式 AI 开发工具 Codex 制作。网页截图来自实际模型预览，不是游戏内实录。
+          NOTICE_EOF
+          git rm -- .github/workflows/import-model.yml
+          git add -- README.md NOTICE.md SHA256SUMS.txt model source preview
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Import verified Clemensa model, editable source, and offline preview'
+          git push origin HEAD:refs/heads/stage/import-verified-pack
+          snapshot_sha=$(git rev-parse HEAD)
+          cat > "$RUNNER_TEMP/clemensa-notes.md" <<'NOTES_EOF'
+          克莱门莎 YSM 首个公开预发布，包含 YSM 模型 ZIP、Blockbench 可编辑文件、离线网页预览和 SHA-256 校验文件。
+          
+          已检查网页 3D 预览中的跑步、行礼和长短后摆切换。**Minecraft 游戏内尚未实测**。这是模型包，不包含 YSM Mod。安装方式、来源与 AI 制作说明见项目首页。
+          
+          [在线预览及下载入口](https://maj-05.github.io/looks/#Y01)
+          NOTES_EOF
+          gh release create 'v0.1.0' model/Clemensa-YSM.zip source/Clemensa-Blockbench.bbmodel preview/Clemensa-Offline-Preview.html SHA256SUMS.txt --target "$snapshot_sha" --prerelease --latest=false --title '克莱门莎 · Clemensa YSM v0.1.0' --notes-file "$RUNNER_TEMP/clemensa-notes.md"
