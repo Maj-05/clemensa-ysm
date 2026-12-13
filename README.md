@@ -2,7 +2,7 @@
 
 《明日方舟》非官方同人模型，用于 Minecraft Java 版的 **Yes Steve Model（YSM）**。这是模型包，不是独立 Mod，也不包含 YSM 本体。
 
-[下载 v0.1.0 预发布版](https://github.com/Maj-05/clemensa-ysm/releases/tag/v0.1.0) · [在线 3D 预览](https://maj-05.github.io/looks/#Y01) · [YSM 安装说明](https://ysm.cfpa.team/wiki/install/)
+[下载 v0.1.1 预发布版](https://github.com/Maj-05/clemensa-ysm/releases/tag/v0.1.1) · [在线 3D 预览](https://maj-05.github.io/looks/#Y01) · [YSM 安装说明](https://ysm.cfpa.team/wiki/install/)
 
 <img src="https://maj-05.github.io/looks/clemensa/front.webp" alt="克莱门莎正面预览" width="300"> <img src="https://maj-05.github.io/looks/clemensa/back.webp" alt="克莱门莎背面预览" width="300">
 
