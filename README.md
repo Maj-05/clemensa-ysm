@@ -1,29 +1,24 @@
 # 克莱门莎 · Clemensa YSM
 
-《明日方舟》非官方同人模型，用于 Minecraft Java 版的 **Yes Steve Model（YSM）**。这是模型包，不是独立 Mod，也不包含 YSM 本体。
+《明日方舟》非官方同人模型，用于 Minecraft Java 版的 **Yes Steve Model（YSM）**。模型包不包含 YSM 本体。
 
-[下载 v0.1.1 预发布版](https://github.com/Maj-05/clemensa-ysm/releases/tag/v0.1.1) · [在线 3D 预览](https://maj-05.github.io/looks/#Y01) · [YSM 安装说明](https://ysm.cfpa.team/wiki/install/)
+**[在 Maj-05 造型档案馆下载或预览克莱门莎（Y01）](https://maj-05.github.io/looks/#Y01)**
+
+点击「下载 YSM 安装包」获取当前的**潮汐特效测试包**，包含跑步水花、蝠鲼星屑和潮汐粒子。GitHub Releases 中的 v0.1.1 是历史预发布版，其校验值仅适用于当时的附件。
 
 <img src="https://maj-05.github.io/looks/clemensa/front.webp" alt="克莱门莎正面预览" width="300"> <img src="https://maj-05.github.io/looks/clemensa/back.webp" alt="克莱门莎背面预览" width="300">
 
-## 文件
-
-| 文件 | 用途 |
-| --- | --- |
-| `Clemensa-YSM.zip` | 导入 YSM，保持 ZIP 原样 |
-| `Clemensa-Blockbench.bbmodel` | 在 Blockbench 中编辑模型 |
-| `Clemensa-Offline-Preview.html` | 在浏览器中离线预览模型 |
-| `SHA256SUMS.txt` | 验证从 Release 下载的文件 |
-
 ## 安装与测试
 
-1. 安装与游戏版本、加载器匹配的 [Yes Steve Model](https://modrinth.com/mod/yes-steve-model/versions)。一个可用来实测的组合是 Minecraft Java **1.21.1 + NeoForge + Java 21 + [YSM 2.6.5](https://modrinth.com/mod/yes-steve-model/version/HZWaR0LY)**。
-2. 新建允许命令的单人世界。按 `Alt+Y` 打开模型菜单，在页面里选择「打开模型文件夹」，把 `Clemensa-YSM.zip` 原样放进去。
-3. 回游戏输入 `/ysm model reload`，再在 `Alt+Y` 菜单选克莱门莎。
-4. 按 `F5` 切第三人称；跑动时比较左右裙片是否连贯，并用 `Z` 轮盘的「外观」切换「隐藏披风后摆」。
+1. 参考 [YSM 安装说明](https://ysm.cfpa.team/wiki/install/)，安装与游戏版本、加载器匹配的 [Yes Steve Model](https://modrinth.com/mod/yes-steve-model/versions)。
+2. 在允许命令的单人世界中按 `Alt+Y`，选择「打开模型文件夹」，把下载的 ZIP 原样放进去，无需解压。
+3. 回到游戏输入 `/ysm model reload`，再在 `Alt+Y` 菜单中选择克莱门莎。
+4. 按 `F5` 切换到第三人称观察跑步效果。可在 `Z` 轮盘的「外观」中切换「隐藏披风后摆」。
 
-长短后摆切换和跑步动作已经过 Windows 网页 WebGL 测试；**Minecraft 实机尚未验证**，欢迎带对应版本反馈。
+克莱门莎的早期版本曾在 Minecraft 中实测。当前潮汐特效测试包尚未单独完成实机验证。反馈问题时请注明下载的文件名、Minecraft 和 YSM 版本。
 
-## 声明
+## 作者与来源
 
-角色设计归《明日方舟》相关权利人，基础骨架与动作来自 YSM Default（CC0，见模型包元数据）。同人模型、贴图和调整使用 Codex 制作。[版权与来源说明](NOTICE.md)
+作者为 **MajMaj（Maj-05）** 和 **Luce**。MajMaj 负责策划与发布，Luce 负责模型与贴图制作。
+
+角色设计归《明日方舟》相关权利人所有。基础骨架与动作来自 YSM Default（CC0，见模型包元数据）。[版权与来源说明](NOTICE.md)
